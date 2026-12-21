@@ -5,48 +5,117 @@
 <title>يوسف كريتوس | تطوير سيف</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;color:#fff;
+html,body{
+  min-height:100%;
+  background:#070102;
+  color:#fff;
   font:14px/1.7 "Courier New",Courier,monospace;
-  display:flex;align-items:center;justify-content:center}
-#w{width:100%;max-width:520px;padding:0 24px}
-
-.brand{font-size:13px;letter-spacing:0;
-  color:#ccc;margin-bottom:24px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;}
-.brand img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #333;}
-
-hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
-.row{display:flex;justify-content:space-between;min-height:24px;
-  align-items:baseline;gap:8px}
-.lbl{color:#555;white-space:nowrap;min-width:80px}
-.val{text-align:left;word-break:break-all}
-
-.ok{color:#0f0}
-.warn{color:#fc0}
-.err{color:#f44}
-.dim{color:#444}
-
-#picker{margin-top:26px;display:none}
-.ptitle{font-size:11px;letter-spacing:.1em;
-  color:#555;margin-bottom:14px;text-align:center;}
-.btns{display:flex;gap:12px}
-.btn{flex:1;padding:14px 0;background:#fff;color:#000;border:none;
-  font:bold 13px/1 "Courier New",Courier,monospace;
-  cursor:pointer;text-transform:uppercase;letter-spacing:.1em;
-  text-align:center;}
-.btn:hover:not(:disabled){background:#ccc}
-.btn.ghost{background:#000;color:#fff;border:1px solid #333}
-.btn.ghost:hover:not(:disabled){border-color:#666;color:#ccc}
-
-.btn:focus:not(:disabled), .btn.ghost:focus:not(:disabled) { outline: 2px solid #0078d7; outline-offset: 2px; }
-
-.btn:disabled {
-  background: #1a1a1a;
-  color: #555;
-  border-color: #1a1a1a;
-  cursor: not-allowed;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 0;
+  position:relative;
+  overflow-x:hidden;
 }
 
-#note{margin-top:18px;font-size:11px;color:#444;min-height:18px;text-align:center;}
+/* صورة الخلفية ورا الواجهة */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(180deg, rgba(65, 4, 12, 0.76) 0%, rgba(18, 2, 5, 0.86) 55%, rgba(6, 1, 2, 0.94) 100%),
+    url("logo.png") center/cover no-repeat;
+  filter:blur(4px) saturate(1.25);
+  transform:scale(1.06);
+  z-index:-1;
+  pointer-events:none;
+}
+
+#w{
+  width:100%;max-width:520px;padding:26px 24px;
+  background:rgba(18, 2, 5, 0.84);
+  border:1px solid rgba(255, 45, 70, 0.38);
+  border-radius:18px;
+  box-shadow:0 18px 45px rgba(0, 0, 0, 0.78), 0 0 28px rgba(220, 20, 50, 0.22);
+  backdrop-filter:blur(8px);
+}
+
+.brand{
+  font-size:13px;letter-spacing:0;
+  color:#ffd6dc;margin-bottom:22px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;gap:12px;
+}
+.brand img{
+  width:96px;height:96px;border-radius:50%;object-fit:cover;
+  border:3px solid #ff2a4b;
+  box-shadow:0 0 22px rgba(255, 42, 75, 0.55);
+}
+
+hr{border:none;border-top:1px solid rgba(255, 65, 90, 0.22);margin:14px 0}
+.row{
+  display:flex;justify-content:space-between;min-height:26px;
+  align-items:baseline;gap:10px;
+  padding:3px 0;
+}
+.lbl{color:#b97a84;white-space:nowrap;min-width:84px}
+.val{text-align:left;word-break:break-all;font-weight:bold}
+
+.ok{color:#38f27d}
+.warn{color:#ffbe2e}
+.err{color:#ff4d6d}
+.dim{color:#8e5a62}
+
+#picker{margin-top:24px;display:none}
+.ptitle{
+  font-size:11px;letter-spacing:.12em;
+  color:#e29aa5;margin-bottom:14px;text-align:center;
+}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  flex:1;min-width:140px;
+  padding:14px 16px;
+  background:linear-gradient(135deg, #ff1e42 0%, #9e071e 100%);
+  color:#fff;
+  border:1px solid rgba(255, 110, 130, 0.55);
+  border-radius:12px;
+  font:bold 13px/1 "Courier New",Courier,monospace;
+  cursor:pointer;text-transform:uppercase;letter-spacing:.1em;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(220, 20, 50, 0.4);
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease, background .16s ease;
+}
+.btn:hover:not(:disabled){
+  filter:brightness(1.12);
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(255, 30, 66, 0.55);
+}
+.btn.ghost{
+  background:rgba(45, 5, 12, 0.75);
+  color:#ffd6dc;
+  border:1px solid rgba(255, 65, 90, 0.55);
+  box-shadow:0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.btn.ghost:hover:not(:disabled){
+  background:rgba(120, 10, 28, 0.65);
+  border-color:#ff5c77;
+  color:#fff;
+}
+
+.btn:focus:not(:disabled), .btn.ghost:focus:not(:disabled){
+  outline:2px solid #ff758f;
+  outline-offset:3px;
+}
+
+.btn:disabled{
+  background:#2a1216;
+  color:#7e565d;
+  border-color:#3d1b22;
+  box-shadow:none;
+  cursor:not-allowed;
+  transform:none;
+}
+
+#note{margin-top:18px;font-size:11px;color:#b97a84;min-height:18px;text-align:center}
 </style>
 </head>
 <body>
